@@ -1,0 +1,21 @@
+name: Build PS3 PKG
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: ps3dev/ps3dev:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilar PKG
+        run: |
+          export PS3DEV=${PS3DEV:-/usr/local/ps3dev}
+          export PSL1GHT=${PSL1GHT:-$PS3DEV}
+          export PATH=$PATH:$PS3DEV/bin:$PS3DEV/ppu/bin
+          make pkg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hcr2ps3-pkg
+          path: hcr2ps3.pkg
