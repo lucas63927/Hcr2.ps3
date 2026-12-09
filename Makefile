@@ -27,8 +27,8 @@ CC      := $(PREFIX)gcc
 SPRXLINKER := $(PS3DEV)/bin/sprxlinker
 MAKE_SELF  := $(PS3DEV)/bin/make_self
 MAKE_SELF_NPDRM := $(PS3DEV)/bin/make_self_npdrm
-SFO     := $(PS3DEV)/bin/sfo.py
-PKG     := $(PS3DEV)/bin/pkg.py
+SFO     := $(PS3DEV)/bin/sfo
+PKG     := $(PS3DEV)/bin/pkg
 
 MACHDEP := -mcpu=cell -mhard-float -fmodulo-sched -ffunction-sections -fdata-sections
 CFLAGS  := -O2 -Wall -std=gnu99 $(MACHDEP) -DPS3 -I$(PSL1GHT)/ppu/include -I$(PS3DEV)/portlibs/ppu/include -I.
