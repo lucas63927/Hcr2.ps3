@@ -6,14 +6,18 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    container: ps3dev/ps3dev:latest
+    container: hldtux/ps3dev:latest
     steps:
       - uses: actions/checkout@v4
       - name: Compilar PKG
         run: |
-          export PS3DEV=${PS3DEV:-/usr/local/ps3dev}
-          export PSL1GHT=${PSL1GHT:-$PS3DEV}
+          GCC=$(find / -name powerpc64-ps3-elf-gcc -path '*ppu/bin*' 2>/dev/null | head -1)
+          echo "gcc em: $GCC"
+          export PS3DEV=$(dirname $(dirname $(dirname "$GCC")))
+          export PSL1GHT=$PS3DEV
           export PATH=$PATH:$PS3DEV/bin:$PS3DEV/ppu/bin
+          echo "PS3DEV=$PS3DEV"
+          ls $PS3DEV/bin
           make pkg
       - uses: actions/upload-artifact@v4
         with:
